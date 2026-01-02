@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashCraft</title>
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="{% static '/assets/logo.png' %}">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200">
+    <!-- header -->
+    <div class="flex flex-row p-6 mt-5 ml-9">        
+        <img src="{% static 'assets/logo.png' %}" alt="logo" class="w-[84px] h-[84px] rounded-full border-[2px] ">
+        <div>
+            <h1 class="mt-1 text-[26px] font-bold leading-9 ml-8">CashCraft - Expense Tracker</h1>
+            <p class="mt-1 font-normal text-gray-700 text-[20px] ml-8">Track your income and expenses</p>
+        </div>
+    </div>
+    <!-- cards -->
+    <div class="w-[90%] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-5">
+        <div class="flex flex-row justify-between p-5 bg-white border shadow-xl rounded-2xl">
+            <div id="income">
+                <p class="text-left text-[22px]  font-normal text-gray-700 pt-2">Total Income</p>
+                <p class="text-green-500 text-left text-[32px]  font-semibold hover:text-green-600"> ₹ {{ income_total }}</p>
+            </div>
+            <svg class="p-3 text-green-500 bg-green-300 rounded-full h-14 w-14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4.5V19a1 1 0 0 0 1 1h15M7 14l4-4 4 4 5-5m0 0h-3.207M20 9v3.207"/></svg>
+        </div>
+        <div class="flex flex-row justify-between p-5 bg-white border shadow-xl item-center rounded-2xl ">
+            <div id="expense">
+                <p class="text-left text-[22px]  font-normal text-gray-700 pt-2">Total Expense</p>
+                <p class="text-red-500 text-left text-[32px]  font-semibold hover:text-red-600 "> ₹ {{ expense_total }}</p>
+            </div>
+            <svg class="p-3 text-red-500 bg-red-300 rounded-full h-14 w-14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4.5V19a1 1 0 0 0 1 1h15M7 10l4 4 4-4 5 5m0 0h-3.207M20 15v-3.207"/></svg>
+        </div>
+        <div class="flex flex-row justify-between p-5 bg-white border shadow-xl rounded-2xl">
+            <div id="balance">
+                <p class=" text-left text-[22px]  font-normal text-gray-700 pt-2">Balance</p>
+
+                <p class="text-left text-[32px] font-semibold {% if balance >= 0 %}text-blue-500 hover:text-blue-700{% else %}text-amber-500 hover:text-amber-600{% endif %}">₹ {{ balance }}</p>
+            </div>
+            <svg class="p-3 text-blue-500 bg-blue-300 rounded-full w-14 h-14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8H5m12 0a1 1 0 0 1 1 1v2.6M17 8l-4-4M5 8a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.6M5 8l4-4 4 4m6 4h-4a2 2 0 1 0 0 4h4a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1Z"/></svg>
+        </div>
+    </div>
+    <!-- transactions -->
+    <div class="w-[90%] mx-auto grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-2 mt-5">
+        <div class="bg-white border shadow-xl p-11 mt-9 rounded-2xl h-[700px] w-[80%] mb-11">
+            <h1 class="mt-1 text-[26px] font-bold leading-9 mb-5">Add Transaction</h1>
+            <p class="mt-1 text-left font-normal text-gray-700 text-[20px] leading-9">Type</p>
+            <form  method="POST">
+                {% csrf_token %}
+                <!-- input -->
+                <input type="hidden" name="type" id="typeValue">
+                <div class="flex flex-row mt-2">
+                    <button type="button" class="bg-blue-300 rounded-2xl text-white hover:bg-green-500 hover:text-white w-[45%] h-[50px] text-[22px]" id="incomeBtn">Income</button>
+                    <button type="button" class="bg-blue-300 rounded-2xl text-white hover:bg-red-500 hover:text-white w-[45%] h-[50px] text-[22px] ml-7 mb-9" id="expenseBtn">Expense</button>
+                </div>
+                <label for="amount" class=" text-left font-normal text-gray-700 text-[20px]">Amount</label> <br>
+                <input type="number" name="amount" id="amount" class="mt-2 w-[95%] h-[50px] text-[22px] rounded-2xl border-[2px] p-5  mb-3" placeholder=" 0.00 " required><br>
+                <label for="category" class=" text-left font-normal text-gray-700 text-[20px]">Category</label> <br>
+                <select name="category" id="category" class="mt-2 w-[95%] h-[50px] text-[18px] rounded-2xl border p-2.5 mb-3 " required>
+                    <option> Salary</option>
+                    <option> Commission</option>
+                    <option> Incentives</option>
+                    <option> Food & Dining</option>
+                    <option> Transportation</option>
+                    <option> Shopping</option>
+                    <option> Entertainment</option>
+                    <option> Bills & Utilities</option>
+                    <option> Healthcare</option>
+                    <option> Education</option>
+                    <option> Others</option>
+                </select><br>
+                <label for="date" class=" text-left font-normal text-gray-700 text-[20px]">Date</label> <br>
+                <input type="date" name="date" id="date" class="mt-2 w-[95%] h-[50px] text-[22px] rounded-2xl border p-2 mb-7" required><br>
+                <button name="button" id="button" class="mt-2 w-[95%] h-[60px]  text-[22px] rounded-2xl  p-2  bg-blue-300 text-white mb-2 hover:bg-blue-600">+ Add Transaction</button><br>
+            </form>
+        </div>
+        <!-- transaction list -->
+        <div class="bg-white border shadow-xl p-11 mt-9 rounded-2xl w-[100%] mb-11">
+            <h1 class="mt-1 text-[26px] font-bold leading-9 mb-5">Recent Transactions</h1>
+            {% for t in transactions %}
+                <div class="flex items-center justify-between p-4 mb-2 border-b border-l border-r border-gray-300 rounded-xl">
+                    <div>
+                        <p class="font-bold text-[24px] {% if t.type == 'income' %}text-green-600{% else %}text-red-600{% endif %}">₹ {{ t.amount }}</p>
+                        <p class="text-gray-500 text-[20px]">{{ t.category }} • {{ t.date }}</p>
+                    </div>
+                <a href="{% url 'delete_transaction' t.id %}" onclick="return confirm('DELETE TRANSACTION : {{ t.category }} • {{ t.date }} ~ ₹ {{ t.amount }} ?')" class="px-4 py-2  rounded-2xl text-[22px] text-white bg-blue-300  hover:bg-red-500">Remove</a>
+                </div>
+            {% empty %}
+                <p class="text-gray-500">No transactions yet.</p>
+            {% endfor %}
+        </div>  
+
+        
+    <script>
+        let typeField = document.getElementById("typeValue");
+        let incomeBtn = document.getElementById("incomeBtn");
+        let expenseBtn = document.getElementById("expenseBtn");
+
+        incomeBtn.addEventListener("click", ()=> {
+            typeField.value = "income";
+            incomeBtn.classList.add("bg-green-500");
+            expenseBtn.classList.remove("bg-red-500");
+        });
+
+        expenseBtn.addEventListener("click", ()=>{
+            typeField.value = "expense";
+            expenseBtn.classList.add("bg-red-500");
+            incomeBtn.classList.remove("bg-green-500");
+        });
+    </script>
+</body>
+</html>
