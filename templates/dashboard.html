@@ -7,16 +7,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CashCraft</title>
     <!-- favicon -->
-    <link rel="icon" type="image/png" href="{% static '/assets/logo.png' %}">
+    <link rel="icon" type="image/png" href="{{ 'https://ik.imagekit.io/9jskk4vct8/cashcraft/logo.png' }}">
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="bg-gray-200">
     <!-- header -->
-    <div class="flex flex-row p-6 mt-5 ml-9 justify-between items-center mr-9">
+    <div class="flex flex-row items-center justify-between p-6 mt-5 ml-9 mr-9">
         <div class="flex flex-row">
-            <img src="{% static 'assets/logo.png' %}" alt="logo" class="w-[84px] h-[84px] rounded-full border-[2px]  ">
+            <img src="{{ 'https://ik.imagekit.io/9jskk4vct8/cashcraft/logo.png' }}" alt="logo" class="w-[84px] h-[84px] rounded-full border-[2px]  ">
             <div>
                 <h1 class="mt-1 text-[26px] font-bold leading-9 ml-8">CashCraft - Expense Tracker</h1>
                 <p class="mt-1 font-normal text-gray-700 text-[20px] ml-8">Track your income and expenses</p>
