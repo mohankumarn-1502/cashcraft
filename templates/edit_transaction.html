@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Transaction - CashCraft</title>
+    <link rel="icon" type="image/png" href="{% static '/assets/logo.png' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-200 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-10 rounded-2xl shadow-xl w-[90%] md:w-[600px]">
+        <h1 class="text-[26px] font-bold leading-9 mb-5 text-center">Edit Transaction</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="type" id="typeValue" value="{{ transaction.type }}">
+
+            <p class="mt-1 text-left font-normal text-gray-700 text-[20px] leading-9">Type</p>
+            <div class="flex flex-row mt-2 mb-4">
+                <button type="button"
+                    class="rounded-2xl text-white w-[45%] h-[50px] text-[22px] {% if transaction.type == 'income' %}bg-green-500{% else %}bg-blue-300{% endif %}"
+                    id="incomeBtn">Income</button>
+                <button type="button"
+                    class="rounded-2xl text-white w-[45%] h-[50px] text-[22px] ml-7 {% if transaction.type == 'expense' %}bg-red-500{% else %}bg-blue-300{% endif %}"
+                    id="expenseBtn">Expense</button>
+            </div>
+
+            <label for="amount" class="text-left font-normal text-gray-700 text-[20px]">Amount</label> <br>
+            <input type="number" name="amount" id="amount" value="{{ transaction.amount }}"
+                class="mt-2 w-full h-[50px] text-[22px] rounded-2xl border-[2px] p-5 mb-3" required><br>
+
+            <label for="category" class="text-left font-normal text-gray-700 text-[20px]">Category</label> <br>
+            <select name="category" id="category" class="mt-2 w-full h-[50px] text-[18px] rounded-2xl border p-2.5 mb-3"
+                required>
+                <option value="{{ transaction.category }}" selected>{{ transaction.category }}</option>
+                <option>Salary</option>
+                <option>Commission</option>
+                <option>Incentives</option>
+                <option>Food & Dining</option>
+                <option>Transportation</option>
+                <option>Shopping</option>
+                <option>Entertainment</option>
+                <option>Bills & Utilities</option>
+                <option>Healthcare</option>
+                <option>Education</option>
+                <option>Others</option>
+            </select><br>
+
+            <label for="date" class="text-left font-normal text-gray-700 text-[20px]">Date</label> <br>
+            <input type="date" name="date" id="date" value="{{ transaction.date|date:'Y-m-d' }}"
+                class="mt-2 w-full h-[50px] text-[22px] rounded-2xl border p-2 mb-7" required><br>
+
+            <div class="flex justify-between">
+                <a href="{% url 'dashboard' %}"
+                    class="w-[45%] h-[60px] flex items-center justify-center text-[22px] rounded-2xl bg-gray-500 text-white hover:bg-gray-600">Cancel</a>
+                <button type="submit"
+                    class="w-[45%] h-[60px] text-[22px] rounded-2xl bg-blue-500 text-white hover:bg-blue-600">Update</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let typeField = document.getElementById("typeValue");
+        let incomeBtn = document.getElementById("incomeBtn");
+        let expenseBtn = document.getElementById("expenseBtn");
+
+        incomeBtn.addEventListener("click", () => {
+            typeField.value = "income";
+            incomeBtn.className = "rounded-2xl text-white w-[45%] h-[50px] text-[22px] bg-green-500";
+            expenseBtn.className = "rounded-2xl text-white w-[45%] h-[50px] text-[22px] ml-7 bg-blue-300";
+        });
+
+        expenseBtn.addEventListener("click", () => {
+            typeField.value = "expense";
+            expenseBtn.className = "rounded-2xl text-white w-[45%] h-[50px] text-[22px] ml-7 bg-red-500";
+            incomeBtn.className = "rounded-2xl text-white w-[45%] h-[50px] text-[22px] bg-blue-300";
+        });
+    </script>
+</body>
+
+</html>
